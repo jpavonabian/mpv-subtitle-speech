@@ -150,6 +150,12 @@ apart.
 - **A subtitle repeated with the same text** (effects, karaoke) is spoken
   once.
 
+## Contributing
+
+Contributions are welcome. Every commit of a pull request must be signed off
+(`git commit -s`), certifying the [Developer Certificate of Origin](DCO): see
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Licence
 
 GPL-3.0-or-later. See [LICENSE](LICENSE).
