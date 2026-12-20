@@ -67,11 +67,19 @@ The settings go in `~/.config/mpv/script-opts/subtitle_speech.conf`.
 3. Optionally, choose the voice, rate and the rest in
    `~/.config/mpv/script-opts/subtitle_speech.conf` (see
    [Settings](#settings)). Without it, speech-dispatcher's default voice is
-   used:
+   used. Create the file with your editor:
 
    ```bash
    mkdir -p ~/.config/mpv/script-opts
-   printf 'module=espeak-ng\nlanguage=en\nrate=30\n' > ~/.config/mpv/script-opts/subtitle_speech.conf
+   nano ~/.config/mpv/script-opts/subtitle_speech.conf
+   ```
+
+   and write the settings you want, one per line, for example:
+
+   ```
+   module=espeak-ng
+   language=en
+   rate=30
    ```
 
 ## Use

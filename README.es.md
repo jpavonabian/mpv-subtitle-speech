@@ -67,11 +67,19 @@ Los ajustes van en `~/.config/mpv/script-opts/subtitle_speech.conf`.
 3. Si quieres, elige la voz, la velocidad y lo demás en
    `~/.config/mpv/script-opts/subtitle_speech.conf` (ver
    [Ajustes](#ajustes)). Sin ese archivo se usa la voz de serie de
-   speech-dispatcher:
+   speech-dispatcher. Crea el archivo con tu editor:
 
    ```bash
    mkdir -p ~/.config/mpv/script-opts
-   printf 'module=espeak-ng\nlanguage=es\nrate=30\n' > ~/.config/mpv/script-opts/subtitle_speech.conf
+   nano ~/.config/mpv/script-opts/subtitle_speech.conf
+   ```
+
+   y escribe los ajustes que quieras, uno por línea, por ejemplo:
+
+   ```
+   module=espeak-ng
+   language=es
+   rate=30
    ```
 
 ## Uso
