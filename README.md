@@ -59,8 +59,11 @@ Copy `subtitle_speech.lua` to `~/.config/mpv/scripts/`. That's all.
 
 ## Use
 
-Open the video with mpv (`mpv video.mkv`) and choose the subtitle track with
-`j`. Each subtitle is spoken as it appears.
+Open the video with mpv (`mpv video.mkv`, or from the file manager) and
+choose the subtitle track with `j`. Each subtitle is spoken as it appears.
+The subtitle and audio tracks are said when they change (for example
+"Subtitles: Spanish, Signs and songs"), and when the video opens, since mpv
+only shows them on screen.
 
 | Key | What it does |
 |---|---|
@@ -93,6 +96,7 @@ line. All are optional.
 | `pitch` | `0` | Pitch, from -100 to 100 |
 | `volume` | `0` | Volume, from -100 to 100 |
 | `interrupt` | `yes` | A new subtitle cuts the one being spoken (`no`: each one is spoken to the end, even if speech falls behind the video) |
+| `announce_tracks` | `yes` | Say the subtitle and audio track when it changes |
 | `spd_say` | `spd-say` | The spd-say program |
 
 For example:

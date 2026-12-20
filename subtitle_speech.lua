@@ -29,6 +29,9 @@ local opts = {
   -- yes: a new subtitle cuts the one being spoken, to keep up with the video.
   -- no: each one is spoken to the end, even if speech falls behind.
   interrupt = true,
+  -- Say the subtitle and audio track when it changes (with j, #...), since
+  -- mpv only shows it on screen
+  announce_tracks = true,
   -- The spd-say program
   spd_say = "spd-say",
 }
@@ -41,7 +44,31 @@ local msg = {
   on = spanish and "Lectura de subtítulos activada" or "Subtitle speech on",
   off = spanish and "Lectura de subtítulos desactivada" or "Subtitle speech off",
   none = spanish and "No hay subtítulo" or "No subtitle",
+  subs = spanish and "Subtítulos" or "Subtitles",
+  subs_off = spanish and "Subtítulos desactivados" or "Subtitles off",
+  audio = spanish and "Audio" or "Audio",
+  audio_off = spanish and "Sin audio" or "No audio",
+  track = spanish and "pista" or "track",
 }
+
+-- Common language codes of video tracks, said as names
+local languages = {
+  spa = { "español", "Spanish" }, es = { "español", "Spanish" },
+  eng = { "inglés", "English" }, en = { "inglés", "English" },
+  jpn = { "japonés", "Japanese" }, ja = { "japonés", "Japanese" },
+  fre = { "francés", "French" }, fra = { "francés", "French" }, fr = { "francés", "French" },
+  ger = { "alemán", "German" }, deu = { "alemán", "German" }, de = { "alemán", "German" },
+  ita = { "italiano", "Italian" }, it = { "italiano", "Italian" },
+  por = { "portugués", "Portuguese" }, pt = { "portugués", "Portuguese" },
+  kor = { "coreano", "Korean" }, ko = { "coreano", "Korean" },
+  chi = { "chino", "Chinese" }, zho = { "chino", "Chinese" }, zh = { "chino", "Chinese" },
+  cat = { "catalán", "Catalan" }, ca = { "catalán", "Catalan" },
+}
+local function language_name(code)
+  local name = languages[code:lower()]
+  if not name then return code end
+  return spanish and name[1] or name[2]
+end
 
 local function speak(text, priority)
   local args = { opts.spd_say, "-P", priority }
@@ -88,6 +115,34 @@ mp.observe_property("sub-text", "string", function(_, text)
   last = text
   if opts.enabled then speak(text, priority()) end
 end)
+
+-- "Subtitles: Spanish, Signs and songs" / "Audio: Japanese"
+local function describe(kind, off, track)
+  if not track then return off end
+  local parts = {}
+  if track.lang and track.lang ~= "" then table.insert(parts, language_name(track.lang)) end
+  if track.title and track.title ~= "" then table.insert(parts, track.title) end
+  if #parts == 0 then table.insert(parts, msg.track .. " " .. tostring(track.id)) end
+  return kind .. ": " .. table.concat(parts, ", ")
+end
+
+local function announce(kind, off)
+  local seen = false
+  local last_id = nil
+  return function(_, track)
+    local id = track and track.id or false
+    if id == last_id then return end
+    last_id = id
+    -- The track mpv picks when the file opens is said too, but only once
+    -- the file is loaded: before that the track list is still empty
+    if not opts.announce_tracks then return end
+    if not seen and not track then seen = true return end
+    seen = true
+    speak(describe(kind, off, track), "message")
+  end
+end
+mp.observe_property("current-tracks/sub", "native", announce(msg.subs, msg.subs_off))
+mp.observe_property("current-tracks/audio", "native", announce(msg.audio, msg.audio_off))
 
 mp.add_key_binding("Ctrl+Alt+s", "toggle", function()
   opts.enabled = not opts.enabled

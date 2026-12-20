@@ -60,8 +60,11 @@ Copia `subtitle_speech.lua` en `~/.config/mpv/scripts/`. Nada más.
 
 ## Uso
 
-Abre el vídeo con mpv (`mpv video.mkv`) y elige la pista de subtítulos con
-`j`. Cada subtítulo se lee al aparecer.
+Abre el vídeo con mpv (`mpv video.mkv`, o desde el gestor de archivos) y
+elige la pista de subtítulos con `j`. Cada subtítulo se lee al aparecer. La
+pista de subtítulos y la de audio se dicen al cambiarlas (por ejemplo
+"Subtítulos: español, Carteles y canciones") y al abrir el vídeo, porque mpv
+solo las muestra en pantalla.
 
 | Tecla | Qué hace |
 |---|---|
@@ -95,6 +98,7 @@ En `~/.config/mpv/script-opts/subtitle_speech.conf`, una línea
 | `pitch` | `0` | Tono, de -100 a 100 |
 | `volume` | `0` | Volumen, de -100 a 100 |
 | `interrupt` | `yes` | Un subtítulo nuevo corta el que se está leyendo (`no`: cada uno se lee entero, aunque la voz se quede atrás respecto al vídeo) |
+| `announce_tracks` | `yes` | Decir la pista de subtítulos y de audio al cambiarla |
 | `spd_say` | `spd-say` | El programa spd-say |
 
 Por ejemplo:
