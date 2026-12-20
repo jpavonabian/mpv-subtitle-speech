@@ -55,7 +55,24 @@ The settings go in `~/.config/mpv/script-opts/subtitle_speech.conf`.
 
 ### Any other distribution
 
-Copy `subtitle_speech.lua` to `~/.config/mpv/scripts/`. That's all.
+1. Install mpv and speech-dispatcher from your distribution, if they are not
+   there yet.
+2. Copy the script where mpv loads scripts from:
+
+   ```bash
+   mkdir -p ~/.config/mpv/scripts
+   cp subtitle_speech.lua ~/.config/mpv/scripts/
+   ```
+
+3. Optionally, choose the voice, rate and the rest in
+   `~/.config/mpv/script-opts/subtitle_speech.conf` (see
+   [Settings](#settings)). Without it, speech-dispatcher's default voice is
+   used:
+
+   ```bash
+   mkdir -p ~/.config/mpv/script-opts
+   printf 'module=espeak-ng\nlanguage=en\nrate=30\n' > ~/.config/mpv/script-opts/subtitle_speech.conf
+   ```
 
 ## Use
 
